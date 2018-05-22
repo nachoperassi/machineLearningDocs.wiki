@@ -1,3 +1,7 @@
+### Por si este documento resulta insuficiente, aquí te van otros:
+### Pandas ejemplos prácticos: http://pandas.pydata.org/pandas-docs/stable/cookbook.html
+### Pandas Data Structures: http://pandas.pydata.org/pandas-docs/stable/dsintro.html
+
 ### Imports básicos:
 
 ```
@@ -13,6 +17,7 @@ import matplotlib.pyplot as plt
 **DataFrame** -> collection of Series
 **Series** -> collection of scalars (básicamente, un array)
 
+# Preparación del dataset.
 ### Leer csv en un DataFrame:
 `df = pd.read_csv('dataset.csv')`
 
@@ -28,10 +33,7 @@ df.rename(columns=BETTER_COLUMN_NAMES, inplace=True)
 ```
 
 ### Elegir la columna/serie que será el id:
-`df.set_index('column_name', inplace=True)` 
-
-### Ver los tipos de dato de cada columna
-`df.dtypes`
+`df.set_index('column_name', inplace=True)`
 
 ### Rellenar los nulos de una columna con el promedio de dicha columna
 `df['column_name'].fillna(df.column_name.mean(), inplace=True)`
@@ -42,7 +44,16 @@ df.rename(columns=BETTER_COLUMN_NAMES, inplace=True)
 ### Descartar las filas donde haya algun nulo
 `df.dropna(how='any')`
 
+### ordenar los datos según una columna:
+`df.sort_values(by= 'column_name')`
+
+### copiar df
+`df2 = df.copy()`
+
+
 # Descripcion general de los datos
+### Ver los tipos de dato de cada columna
+`df.dtypes`
 
 ### Cantidad de filas y columnas
 `df.shape`
@@ -53,6 +64,12 @@ df.head(n)
 df.tail(n)
 ```
 
+### Ver los diferentes valores existentes en una columna con su cantidad de ocurrencias:
+`df.column_name.value_counts()`
+
+### Ver la cantidad de valores diferentes que existen en una columna:
+`df.column_name.nunique()`
+
 ### Indices:
 `df.index`
 
@@ -62,32 +79,43 @@ df.tail(n)
 ### Pequeña estadistica de los datos:
 `df.describe()`
 
+### Media de cada columna/serie
+`df.mean()`
+
 ### Cantidad de nulos en cada columna:
 `df.isnull().sum()`
 
-// ordenar los datos según una columna:
-df.sort_values(by= 'column_name')
-
-// copiar df
-df2 = df.copy()
-
-// seleccionar una unica columna (es decir, obtener una serie)
-df.column_name
+# Seleccionar data:
+### Seleccionar una unica columna (es decir, obtener una serie)
+`df.column_name`
 o
-df['column_name']
+`df['column_name']`
 
-// seleccionar filtrando por una condicion sobre una columna
-df[df.column_name == 'algo']
-df[df.column_name > numero]
+### Seleccionar filtrando por una condicion sobre una columna
+`df[df.column_name == 'algo']`
+`df[df.column_name > numero]`
 
-df[df.column_name.isin(['value1', 'value2'])]
+`df[df.column_name.isin(['value1', 'value2'])]`
 
-// setear valor en donde se cumpla condicion
-df[df > 0] = 'valor'
+# Setear data:
+### Setear valor en donde se cumpla condicion
+`df[df > 0] = 'valor'`
 
-// setear valor en una columna segun se cumpla una condicion en otra columna
-df.loc[df.column1 == 'valor, 'column2'] = 'valor2'
+### Setear valor en una columna segun se cumpla una condicion en otra columna
+`df.loc[df.column1 == 'valor, 'column2'] = 'valor2'`
 
--Estadisticas
-// media de cada columna/serie
-df.mean()
+# Ploteando cosas:
+### Plotear en un grafico de torta los diferentes valores que posee una columna (util para observar los porcentajes de cada valor)
+`df.column_name.value_counts().plot.pie(autopct='%1.0f%%', figsize=(x,y))`
+
+### Plotear tantos gráficos como valores diferentes haya en una columna:
+`fig, axes = plt.subplots(nrows=1, ncols= df.column_name.nunique(), figsize=(x,y))`
+
+### Plotear los diferentes valores que toma una columna (y sus porcentajes) habiendo filtrado previamente por otra columna
+```
+for c, i in zip(np.sort(df.column_name.unique()), range(3)):
+    df[df.column_name == c].column_name2.value_counts().sort_index().plot.pie(autopct='%1.0f%%', ax=axes[i])
+    axes[i].set_title(c)
+```
+
+
