@@ -104,6 +104,8 @@ o
 ### Setear valor en una columna segun se cumpla una condicion en otra columna
 `df.loc[df.column1 == 'valor, 'column2'] = 'valor2'`
 
+`df['new_col'] = df.existing_col == 'value'`
+
 # Ploteando cosas:
 ### Plotear en un grafico de torta los diferentes valores que posee una columna (util para observar los porcentajes de cada valor)
 `df.column_name.value_counts().plot.pie(autopct='%1.0f%%', figsize=(x,y))`
@@ -118,4 +120,19 @@ for c, i in zip(np.sort(df.column_name.unique()), range(3)):
     axes[i].set_title(c)
 ```
 
+### Plotear en un grafico de barras los diferentes valores de una columna y su numero de ocurrencias:
+```
+f, ax = plt.subplots(1, 3, figsize = (x,y))
 
+ax[0].set_title('titulo')
+
+df.column_name.value_counts().sort_index().plot.bar(ax=ax[0])
+```
+
+### Plotear, para cada valor de una columna, el porcentaje que aplica a una condicion de otra columna:
+### Ej: porcentaje de mujeres de mas de 30 años, porcentaje de hombres de mas de 30 años
+```
+ax[2].set_title('titulo')
+
+(df[df.column1 == 'value'].column2.value_counts().sort_index() / df.column2.value_counts().sort_index()).plot.bar(ax=ax[2])
+```
