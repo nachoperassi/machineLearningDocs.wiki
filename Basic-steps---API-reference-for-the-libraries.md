@@ -1,5 +1,6 @@
-**Por si este documento resulta insuficiente, aquí te van Pandas ejemplos prácticos: http://pandas.pydata.org/pandas-docs/stable/cookbook.
-Pandas Data Structures: http://pandas.pydata.org/pandas-docs/stable/dsintro.html**
+**Si este documento resulta insuficiente, puedes consultar:**
+[Pandas: ejemplos prácticos.](http://pandas.pydata.org/pandas-docs/stable/cookbook)
+[Pandas: data structures.](http://pandas.pydata.org/pandas-docs/stable/dsintro.html)
 
 ### Imports básicos:
 
