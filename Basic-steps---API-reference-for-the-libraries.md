@@ -67,8 +67,11 @@ df.tail(n)
 ### Ver los diferentes valores existentes en una columna con su cantidad de ocurrencias:
 `df.column_name.value_counts()`
 
-### Ver la cantidad de valores diferentes que existen en una columna:
+### Ver la cantidad de valores diferentes que existen en una columna (numero de valores diferentes):
 `df.column_name.nunique()`
+
+### Ver la lista de dichos valores:
+`df.column_name.unique()`
 
 ### Indices:
 `df.index`
